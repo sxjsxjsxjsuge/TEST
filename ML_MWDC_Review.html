@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机器学习在微波介质陶瓷中的应用 — 15篇前沿论文综合述评</title>
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --card: #21262d;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --blue: #58a6ff;
+    --teal: #3fb950;
+    --orange: #d2991d;
+    --red: #f85149;
+    --purple: #bc8cff;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 80px 0 60px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: 2.8em;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--blue), var(--teal));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 6px;
+  }
+  .hero .subtitle {
+    font-size: 1.3em;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .hero .meta {
+    font-size: 0.9em;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+  .hero .accent-line {
+    width: 80px; height: 4px;
+    background: var(--teal);
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+
+  /* ── Stats bar ── */
+  .stats {
+    display: flex;
+    justify-content: center;
+    gap: 60px;
+    flex-wrap: wrap;
+    padding: 30px 20px;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .stat-item { text-align: center; }
+  .stat-num { font-size: 2.2em; font-weight: 800; }
+  .stat-label { font-size: 0.85em; color: var(--muted); margin-top: 2px; }
+
+  /* ── Main layout ── */
+  .container { max-width: 1200px; margin: 0 auto; padding: 40px 24px; }
+  .section { margin-bottom: 60px; }
+  .section-title {
+    font-size: 1.8em; font-weight: 700;
+    padding-bottom: 12px; margin-bottom: 30px;
+    border-bottom: 2px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .section-num {
+    font-size: 0.65em; font-weight: 800;
+    padding: 4px 12px; border-radius: 6px;
+  }
+
+  /* ── Cards grid ── */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 26px;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover { border-color: var(--blue); transform: translateY(-2px); }
+  .card h3 { font-size: 1.15em; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .card ul { list-style: none; padding: 0; }
+  .card li {
+    font-size: 0.92em; color: var(--text);
+    padding: 4px 0 4px 18px; position: relative;
+  }
+  .card li::before {
+    content: "▸"; position: absolute; left: 0;
+    font-size: 0.7em; top: 7px;
+  }
+
+  /* ── Method tags ── */
+  .tag {
+    display: inline-block;
+    padding: 2px 10px; border-radius: 4px;
+    font-size: 0.78em; font-weight: 600;
+    margin-right: 4px; margin-bottom: 4px;
+  }
+  .tag-ml { background: rgba(88,166,255,0.15); color: var(--blue); }
+  .tag-dl { background: rgba(188,140,255,0.15); color: var(--purple); }
+  .tag-exp { background: rgba(63,185,80,0.15); color: var(--teal); }
+  .tag-opt { background: rgba(210,153,29,0.15); color: var(--orange); }
+
+  /* ── Paper detail ── */
+  .paper-detail {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 30px; margin-bottom: 24px;
+  }
+  .paper-detail h3 { font-size: 1.2em; margin-bottom: 8px; }
+  .paper-detail .authors { color: var(--muted); font-size: 0.88em; margin-bottom: 14px; }
+  .paper-detail .highlight-box {
+    background: var(--surface); border-left: 3px solid var(--teal);
+    padding: 14px 18px; border-radius: 0 8px 8px 0;
+    margin: 14px 0; font-size: 0.92em;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+
+  /* ── Table ── */
+  table {
+    width: 100%; border-collapse: collapse;
+    font-size: 0.9em; margin-top: 10px;
+  }
+  th { background: var(--surface); padding: 10px 14px; text-align: left; font-weight: 600; border-bottom: 2px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: rgba(88,166,255,0.04); }
+  .val-high { color: var(--teal); font-weight: 600; }
+  .val-mid { color: var(--orange); font-weight: 600; }
+
+  /* ── Key insight ── */
+  .insight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .insight-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px;
+    border-top: 3px solid var(--blue);
+  }
+  .insight-card.type2 { border-top-color: var(--teal); }
+  .insight-card.type3 { border-top-color: var(--orange); }
+  .insight-card h4 { margin-bottom: 10px; font-size: 1.05em; }
+
+  /* ── Footer ── */
+  footer {
+    text-align: center; padding: 40px 20px;
+    color: var(--muted); font-size: 0.85em;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .accent-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+  .dot-blue { background: var(--blue); }
+  .dot-teal { background: var(--teal); }
+  .dot-orange { background: var(--orange); }
+</style>
+</head>
+<body>
+
+<!-- ====== HERO ====== -->
+<header class="hero">
+  <h1>机器学习在微波介质陶瓷中的应用</h1>
+  <p class="subtitle">15篇前沿论文综合述评</p>
+  <div class="accent-line"></div>
+  <p class="meta">涵盖钙钛矿 · 尖晶石 · 岩盐 · ABO₄ · 石榴石 · 白钨矿等多种晶体结构 &nbsp;|&nbsp; 2026年5月</p>
+</header>
+
+<!-- ====== STATS ====== -->
+<div class="stats">
+  <div class="stat-item"><div class="stat-num" style="color:var(--blue)">15</div><div class="stat-label">研究论文</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--teal)">7+</div><div class="stat-label">晶体结构类型</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--orange)">10+</div><div class="stat-label">ML/DL模型</div></div>
+  <div class="stat-item"><div class="stat-num" style="color:var(--purple)">~2000</div><div class="stat-label">实验数据点</div></div>
+</div>
+
+<!-- ====== MAIN CONTENT ====== -->
+<div class="container">
+
+<!-- SECTION 1: Background -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(88,166,255,0.15);color:var(--blue)">01</span>
+    微波介质陶瓷核心性能参数
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3><span class="accent-dot dot-blue"></span>介电常数 εr</h3>
+      <ul>
+        <li>决定器件尺寸 — 尺寸 ∝ 1/√εr</li>
+        <li><strong>高εr</strong> (60–120): 器件小型化（滤波器、天线）</li>
+        <li><strong>中εr</strong> (20–60): 尺寸与性能平衡</li>
+        <li><strong>低εr</strong> (&lt;20): 高速信号传输、毫米波/5G/6G MIMO阵列</li>
+        <li>主要由离子极化率、晶体结构决定</li>
+        <li>理论计算：Clausius-Mossotti方程（精度有限）</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="accent-dot dot-teal"></span>品质因数 Q×f</h3>
+      <ul>
+        <li>Q = 1/tanδ — 表征介电损耗</li>
+        <li>Q×f 越高 → 频率选择性越好 → 信号干扰越小</li>
+        <li><strong>超低损耗</strong>: Q×f &gt; 100,000 GHz（毫米波核心需求）</li>
+        <li><strong>内因</strong>: 晶格振动非谐性、有序-无序转变、声子散射</li>
+        <li><strong>外因</strong>: 气孔率、晶界、二次相、致密化程度</li>
+        <li>最难以预测和调控的性能参数</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="accent-dot dot-orange"></span>温度系数 τf</h3>
+      <ul>
+        <li>描述谐振频率随温度的漂移</li>
+        <li><strong>理想值</strong>: τf ≈ 0 ± 10 ppm/°C</li>
+        <li>钙钛矿中与容忍因子(t)正相关</li>
+        <li>氧八面体倾斜程度关键影响因素</li>
+        <li>通过A/B位共取代→"跷跷板"效应→协同调控</li>
+        <li>近零τf是高εr材料的最大挑战</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 2: ML Methods Overview -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(63,185,80,0.15);color:var(--teal)">02</span>
+    论文中使用的机器学习方法总览
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--blue)">传统机器学习</h3>
+      <ul>
+        <li><span class="tag tag-ml">SVR.rbf</span> 小样本非线性回归首选（多篇采用）</li>
+        <li><span class="tag tag-ml">XGBoost</span> 梯度提升树 — 岩盐εr R²=0.938</li>
+        <li><span class="tag tag-ml">Random Forest</span> 集成学习 + 特征重要性</li>
+        <li><span class="tag tag-ml">GBDT/LightGBM</span> 梯度提升方法</li>
+        <li><span class="tag tag-ml">LASSO/Ridge</span> 正则化线性模型</li>
+        <li><span class="tag tag-ml">GPR</span> 高斯过程回归 + 主动学习</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--purple)">深度学习方法</h3>
+      <ul>
+        <li><span class="tag tag-dl">CRANCNN-M2V</span> 改进CrabNet免手工特征（R²=0.954）</li>
+        <li><span class="tag tag-dl">Res-GCN</span> 残差图卷积 — 从晶体图预测εr</li>
+        <li><span class="tag tag-dl">CGCNN</span> 晶体图卷积神经网络</li>
+        <li><span class="tag tag-dl">DNN/MLP</span> 深度全连接网络</li>
+        <li><span class="tag tag-dl">自注意力机制</span> 元素间交互建模</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--orange)">可解释性与优化</h3>
+      <ul>
+        <li><span class="tag tag-exp">SHAP</span> Shapley加性解释 — 全局+实例级</li>
+        <li><span class="tag tag-exp">Permutation Imp.</span> 特征置换重要性</li>
+        <li><span class="tag tag-opt">GPR+EGO</span> 主动学习自适应优化</li>
+        <li><span class="tag tag-opt">INFO优化器</span> 加权向量均值超参优化</li>
+        <li><span class="tag tag-opt">cVAE+NSGA-II</span> 生成模型多目标优化</li>
+        <li><span class="tag tag-opt">t-SNE</span> 高维模式识别与可视化</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 3: εr Prediction -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(63,185,80,0.15);color:var(--teal)">03</span>
+    介电常数 (εr) 预测 — 核心进展
+  </div>
+
+  <!-- Paper 1: CRANCNN -->
+  <div class="paper-detail">
+    <h3 style="color:var(--purple)">深度学习消除手工特征工程 — CRANCNN-M2V 预测尖晶石εr</h3>
+    <div class="authors">X. Liu, Q. Huang, H. Zhou 等 | 桂林理工大学 | <em>Materials Today Physics</em> 2025</div>
+    <div class="tags"><span class="tag tag-dl">Deep Learning</span><span class="tag tag-exp">Spinel</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          <strong>核心结果：</strong>R² = 0.954, RMSE = 1.52, MAE = 0.938<br>
+          385个尖晶石样品，消除手工特征工程<br>
+          优于 XGBoost(R²=0.910), RF(R²=0.899), SVR等
+        </div>
+        <p>基于CrabNet改进，加入<strong>Conv1D + SE/ACE注意力模块</strong>。mat2vec嵌入最优，能捕获元素间语义关系。Ti, Nb, Ga三元素对尖晶石εr贡献最大。</p>
+      </div>
+      <div>
+        <ul>
+          <li>自注意力机制捕获元素间的复杂交互</li>
+          <li>残差连接 + 批归一化 → 加速收敛防过拟合</li>
+          <li>Conv1D取代全连接层，参数共享提高效率</li>
+          <li>SE/ACE模块动态调整特征权重</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paper 2: XGBoost Rock-salt -->
+  <div class="paper-detail">
+    <h3 style="color:var(--blue)">只需6个特征 — XGBoost预测岩盐结构εr</h3>
+    <div class="authors">Z. Liu, C. Qian, X. Yang | 武汉理工大学 | <em>J. Alloys and Compounds</em> 2025</div>
+    <div class="tags"><span class="tag tag-ml">XGBoost</span><span class="tag tag-exp">Rock-Salt</span><span class="tag tag-opt">MIC特征选择</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          <strong>核心结果：</strong>R² = 0.938, MAE = 0.525<br>
+          94组数据 → MIC互信息选6个关键特征<br>
+          LSTM数据增强解决小样本问题<br>
+          INFO优化器调参最优
+        </div>
+      </div>
+      <div>
+        <ul>
+          <li><strong>ST</strong>(烧结温度)贡献26% — 促进致密化→εr↑</li>
+          <li><strong>AR1</strong>(一价离子比例)贡献23% — Li⁺含量↑→极化率↑</li>
+          <li><strong>REE</strong>(电负性)贡献22% — 高电负性离子→共价性↑→εr↓</li>
+          <li>6特征捕获>93%介电极化响应，再增加→过拟合</li>
+          <li>实验验证：LiMg₈AlO₁₀ (误差仅0.0019)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paper 3: Res-GCN -->
+  <div class="paper-detail">
+    <h3 style="color:var(--teal)">图神经网络高通量筛选低介电材料 — Res-GCN</h3>
+    <div class="authors">Z.-C. Xi, D. Zhou 等 | 西安交通大学 | <em>ACS Appl. Mater. Interfaces</em> 2025</div>
+    <div class="tags"><span class="tag tag-dl">GCN</span><span class="tag tag-opt">High-throughput</span><span class="tag tag-exp">Discovery</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          <strong>核心结果：</strong>RMSE = 1.788<br>
+          比C-M方程精度提升<span class="val-high">267%</span>，比DNN提升38%<br>
+          从Materials Project ~6000条目高通量筛选
+        </div>
+        <p>晶体图编码：节点=原子特征(电负性/共价半径/电离能/轨道)，边=键长。<strong>残差连接绕过图卷积</strong>保留原始晶体信息。</p>
+      </div>
+      <div>
+        <ul>
+          <li><strong>新发现材料：</strong></li>
+          <li>LiAl(MoO₄)₂: εr=8.68, Qf=35,839 GHz, 烧结690°C</li>
+          <li>LiCr(MoO₄)₂: εr=8.70, Qf=16,910 GHz, 烧结770°C</li>
+          <li>仅<strong>8次定向实验</strong>即验证预测</li>
+          <li>目标体系：钼酸盐/钒酸盐/磷酸盐/铝酸盐</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Paper 4: 7 structure types -->
+  <div class="paper-detail">
+    <h3 style="color:var(--orange)">七种晶体结构的ML分析 — 强调工艺参数影响</h3>
+    <div class="authors">N. Kireeva, V.P. Solov'ev | 俄罗斯科学院 | <em>J. Phys. Chem. Solids</em> 2021</div>
+    <div class="tags"><span class="tag tag-ml">SVM/SVR</span><span class="tag tag-exp">7 Structures</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          εr: R²=0.85, RMSE=4.84 | τf: R²=0.79, RMSE=22.5<br>
+          7种结构：Aeschynite, Euxenite, Columbite, Ixiolite,<br>
+          Wolframite, Fergusonite, Scheelite
+        </div>
+      </div>
+      <div>
+        <ul>
+          <li><strong>Pauling数(PN)</strong> — 最通用结构描述符</li>
+          <li>Shannon离子半径跨结构类型贡献显著</li>
+          <li>晶界效应(AGG)与Q×f恶化相关</li>
+          <li>PN可用于盲测未见结构类型</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 4: Q×f Prediction -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(248,81,73,0.15);color:var(--red)">04</span>
+    品质因数 (Q×f) 预测 — 可解释ML揭示损耗机制
+  </div>
+
+  <div class="paper-detail">
+    <h3 style="color:var(--orange)">⭐ 重点论文：可解释ML + 主动学习揭示损耗机制并加速发现</h3>
+    <div class="authors">X. Zhang, L. Zhou, J. Yang, H. Yang 等 | 成都信息工程大学/成电/西电 | <em>J. Mater. Sci. Technol.</em> 2026</div>
+    <div class="tags"><span class="tag tag-ml">GPR+EGO</span><span class="tag tag-exp">SHAP</span><span class="tag tag-opt">Active Learning</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          <strong>最佳性能：</strong>εr=16.17, <span class="val-high">Q×f=104,300 GHz</span>, τf=−3.47 ppm/°C<br>
+          体系：(1−x)Li₃MgNbO₅−xLi₂TiO₃ 岩盐固溶体<br>
+          主动学习：21个候选→仅6次实验定位最优
+        </div>
+        <p><strong>两阶段策略：</strong></p>
+        <ul>
+          <li><strong>阶段1：</strong>GPR + EGO主动学习，3次迭代→x=0.80</li>
+          <li><strong>阶段2：</strong>12个结构描述符 + 集成ML (LOO-CV R²=0.8285)</li>
+          <li>SHAP + Permutation双重可解释性验证</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>SHAP分析关键发现（按重要性排序）：</strong></p>
+        <ul>
+          <li><strong>IS(内应变)</strong> — 最重要！高IS→声子散射↑→Q×f↓</li>
+          <li><strong>CE(构型熵)</strong> — 非线性效应，中间值（有序-无序转变区）→Q×f最优</li>
+          <li><strong>RD(相对密度)</strong> — 致密化→气孔↓→损耗↓</li>
+          <li><strong>PF</strong> (堆积分数)、<strong>GBD</strong> (晶界密度)、<strong>MBL</strong> (平均键长)</li>
+        </ul>
+        <p style="margin-top:10px;"><strong>物理本质：</strong>超低损耗 = 低内应变 + 中等构型熵(有序-无序转变) + 高致密化 → 三者协同效应</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 5: τf Prediction & Optimization -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(210,153,29,0.15);color:var(--orange)">05</span>
+    温度系数 (τf) 预测与综合性能优化
+  </div>
+
+  <div class="paper-detail">
+    <h3 style="color:var(--red)">国防科大 — 机器学习快速优化CaTiO₃基高εr陶瓷</h3>
+    <div class="authors">Z. Ni, X. Chen 等 | 国防科技大学 | <em>J. Am. Ceram. Soc.</em> 2024</div>
+    <div class="tags"><span class="tag tag-ml">SVR.rbf</span><span class="tag tag-opt">Uniform Design</span></div>
+    <div class="two-col">
+      <div>
+        <div class="highlight-box">
+          仅20个实验 → 预测1037种组成 → 筛选出<span class="val-high">69种</span>近零τf + 高εr(95–125)<br>
+          全流程<span class="val-high">1个月内</span>完成 — 传统方法需数年
+        </div>
+        <p>体系：(Ca₀.₇Nd₀.₂)₁₋ₓ(Li₀.₅Nd₀.₅)ₓTi₁₋ᵧ(Mg₁/₃Nb₂/₃)ᵧO₃</p>
+        <p>A位+ B位共取代策略避免"跷跷板"效应</p>
+      </div>
+      <div>
+        <ul>
+          <li>SVR.rbf预测εr和τf最优，PR预测Q×f最优</li>
+          <li>均匀实验设计 → 数据代表性强</li>
+          <li>5个随机选择实验验证 — 预测高度一致</li>
+          <li>εr=109–122, Q×f=2635–3455 GHz, τf=−7.6~+6.3</li>
+          <li>大量高εr+近零τf陶瓷远超文献报道</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 6: Key Findings Summary -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(188,140,255,0.15);color:var(--purple)">06</span>
+    关键发现与通用规律
+  </div>
+  <div class="insight-grid">
+    <div class="insight-card">
+      <h4 style="color:var(--blue)">特征重要性共识</h4>
+      <ul>
+        <li>离子半径/电负性/极化率 → εr预测通用特征</li>
+        <li>烧结温度(ST)内含致密化信息，常优于RD</li>
+        <li>堆积分数(PF)/键价参数 → Q×f关键影响</li>
+        <li>容忍因子(t) → τf核心结构指示器</li>
+        <li>Pauling数(PN) → 最通用结构描述符</li>
+      </ul>
+    </div>
+    <div class="insight-card type2">
+      <h4 style="color:var(--teal)">方法论最佳实践</h4>
+      <ul>
+        <li>SVR.rbf → 小样本(≤100)非线性回归首选</li>
+        <li>XGBoost → 中等样本(100–400)表现最优</li>
+        <li>深度学习 → 样本>300可免除手工特征</li>
+        <li>MIC互信息选特征优于线性方法</li>
+        <li>SHAP + Permutation双重验证确保可靠</li>
+      </ul>
+    </div>
+    <div class="insight-card type3">
+      <h4 style="color:var(--orange)">核心物理洞察</h4>
+      <ul>
+        <li>内应变(IS)和构型熵(CE)是Q×f最主导因素</li>
+        <li>有序-无序转变区常对应最优Q×f</li>
+        <li>致密化(高RD)普遍有利于降低介电损耗</li>
+        <li>C-M方程精度有限 → ML大幅提升</li>
+        <li>晶界效应(AGG/二次相) → Q×f恶化</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- SECTION 7: Paper Reference Table -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(88,166,255,0.15);color:var(--blue)">07</span>
+    15篇论文速查表
+  </div>
+  <div style="overflow-x:auto;">
+  <table>
+    <thead>
+      <tr><th>#</th><th>论文主题</th><th>第一作者/课题组</th><th>期刊</th><th>年份</th><th>主要方法</th><th>核心性能</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>DL预测尖晶石εr（免手工特征）</td><td>刘小彬 / 周焕福</td><td>Materials Today Physics</td><td>2025</td><td>CRANCNN-M2V</td><td class="val-high">R²=0.954</td></tr>
+      <tr><td>2</td><td>XGBoost预测岩盐结构εr</td><td>刘柱 / 杨晓兰</td><td>J. Alloys and Compounds</td><td>2025</td><td>XGBoost+INFO</td><td class="val-high">R²=0.938</td></tr>
+      <tr><td>3</td><td>GCN高通量筛选低εr材料</td><td>席兆晨 / 周迪</td><td>ACS Appl. Mater. Interfaces</td><td>2025</td><td>Res-GCN</td><td class="val-high">新发现2种材料</td></tr>
+      <tr><td>4</td><td>7种结构ML分析</td><td>Kireeva (俄)</td><td>J. Phys. Chem. Solids</td><td>2021</td><td>SVM/SVR</td><td class="val-mid">R²=0.85</td></tr>
+      <tr><td>5</td><td>可解释ML+主动学习Q×f</td><td>张星 / 杨宏宇</td><td>J. Mater. Sci. Technol.</td><td>2026</td><td>GPR+SHAP</td><td class="val-high">Q×f=104,300</td></tr>
+      <tr><td>6</td><td>ABO₄型Q×f预测</td><td>Qin/Ma/Liu</td><td>J. Materiomics</td><td>2025</td><td>SVR.rbf</td><td class="val-mid">R²=0.812</td></tr>
+      <tr><td>7</td><td>ACS Q×f预测</td><td>多团队</td><td>ACS刊物</td><td>2024</td><td>多种ML</td><td>—</td></tr>
+      <tr><td>8</td><td>ABO₃钙钛矿τf预测</td><td>浙大团队</td><td>J. Materiomics</td><td>2024</td><td>SVR/ML</td><td>—</td></tr>
+      <tr><td>9</td><td>国防科大CaTiO₃优化</td><td>倪子奇 / 陈兴宇</td><td>J. Am. Ceram. Soc.</td><td>2024</td><td>SVR.rbf+PR</td><td class="val-high">69种近零τf</td></tr>
+      <tr><td>10</td><td>国防科大钙钛矿ML</td><td>国防科大</td><td>—</td><td>—</td><td>多种ML</td><td>—</td></tr>
+      <tr><td>11</td><td>ML增强尖晶石预测</td><td>周焕福课题组</td><td>—</td><td>2024</td><td>XGBoost/RF/SVR</td><td class="val-mid">R²=0.910</td></tr>
+      <tr><td>12</td><td>周迪GCN材料筛选</td><td>周迪课题组</td><td>—</td><td>2025</td><td>GCN</td><td>—</td></tr>
+      <tr><td>13</td><td>周迪铁电ML</td><td>周迪课题组</td><td>—</td><td>—</td><td>多种ML</td><td>—</td></tr>
+      <tr><td>14</td><td>老外钙钛矿ML介电预测</td><td>国外团队</td><td>—</td><td>—</td><td>ML</td><td>—</td></tr>
+      <tr><td>15</td><td>ML-岩盐结构</td><td>多团队</td><td>—</td><td>—</td><td>ML</td><td>—</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- SECTION 8: Future Outlook -->
+<div class="section">
+  <div class="section-title">
+    <span class="section-num" style="background:rgba(63,185,80,0.15);color:var(--teal)">08</span>
+    未来展望与挑战
+  </div>
+  <div class="cards">
+    <div class="card">
+      <h3 style="color:var(--blue)">数据挑战</h3>
+      <ul>
+        <li>高质量实验数据库建设（统一测试标准）</li>
+        <li>小样本学习：数据增强(LSTM/VAE)、迁移学习</li>
+        <li>开放共享的MWDC专用数据库</li>
+        <li>NLP自动从文献提取数据</li>
+        <li>DFT计算与实验数据融合</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--purple)">方法前沿</h3>
+      <ul>
+        <li>GNN直接学习晶体结构→性能（免特征工程）</li>
+        <li>大规模预训练材料模型（材料GPT）</li>
+        <li>Self-driving Lab自动实验闭环</li>
+        <li>多目标Pareto优化：εr, Q×f, τf同时最优</li>
+        <li>生成模型(cVAE/GAN)逆设计新材料</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--teal)">应用落地</h3>
+      <ul>
+        <li>5G/6G毫米波超低损耗材料快速发现</li>
+        <li>LTCC低温共烧陶瓷组成优化</li>
+        <li>高熵/多组分陶瓷的ML设计</li>
+        <li>工艺参数(烧结制度)的智能优化</li>
+        <li>从预测→筛选→合成→验证 全链条闭环</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  <p>机器学习在微波介质陶瓷中的应用 · 15篇前沿论文综合述评</p>
+  <p style="margin-top:6px;">基于学术论文提取与分析 · 2026年5月</p>
+  <p style="margin-top:6px;opacity:0.6;">注：本报告中的图表和图像描述源自原文，具体图表请参阅各原始论文</p>
+</footer>
+
+</body>
+</html>
